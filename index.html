@@ -20,6 +20,7 @@
     </script>
     <script type="text/javascript" async="" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=TeX-MML-AM_CHTML">
 </script>
+<meta charset="UTF-8">
 </head>
 <body>
 <div id="block_container"  style="background-color: #00b5e2; margin-left:10%; margin-right:10%;">
@@ -28,11 +29,11 @@
     <br>
         <h1> Visualization of the Riemann Zeta Function</h1>
         <h2> CIIEC-BUAP</h2>
-         <p style="font-size: 30px; margin-left: 80%;">March, 30th, 2023 </p>
+  <p style="font-size: 30px; margin-left: 80%;">March 30, 2023 </p>
         <p style="font-size: 20px; margin-left: 80%;"><a href="https://github.com/lvillasen/Riemann-Zeta-Function" >Source Code</a> </p>
         
         <hr>
- <p style="color:black;font-size:30px;">
+	<p style="color:black;font-size:30px;">
    
 
 <a href="https://en.wikipedia.org/wiki/Leonhard_Euler">Leonhard Euler</a> (1707 - 1783) introduced the $\zeta (s)$ function for real values s, defined as
@@ -57,7 +58,7 @@ and for all the positive even numbers:
 where $B_{2n}$ is the 2n-th <a href="https://en.wikipedia.org/wiki/Bernoulli_number">Bernoulli number.</a>
 
 <br><br>
-In 1937 he also discovered an important relation between $\zeta(s)$ and the prime numbers,
+In 1737 he also discovered an important relation between $\zeta(s)$ and the prime numbers,
 the so-called Euler product formula:
 \begin{equation*}
 \zeta(s)=\prod_{p}\frac{1}{(1-p^{-s})} \quad for \quad s &gt; 1
@@ -112,7 +113,7 @@ is called <a href="https://en.wikipedia.org/wiki/Dirichlet_eta_function#:~:text=
 
 If we add
 \begin{equation}
-2(\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \frac{1}{8^s} + \cdots) \\= \frac{2}{2^s}(\frac{1}{1^s} + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{3^s} + \cdots) \\= \frac{2}{2^s}\zeta(s)
+2(\frac{1}{2^s} + \frac{1}{4^s} + \frac{1}{6^s} + \frac{1}{8^s} + \cdots) \\= \frac{2}{2^s}(\frac{1}{1^s} + \frac{1}{2^s} + \frac{1}{3^s} + \frac{1}{4^s} + \cdots) \\= \frac{2}{2^s}\zeta(s)
 \end{equation}
 
 to the $\eta(s)$ function we get $\zeta(s)$, i.e.,
@@ -129,16 +130,26 @@ i.e.,
 providing an <a href="https://en.wikipedia.org/wiki/Analytic_continuation">analytic continuation</a> of the $\zeta(s)$ function to Re(s) &gt; 0.
 
 <br><br>
-In his 1859 paper Riemann proved the so-called functional equation
+  This representation provides an analytic continuation of the Riemann zeta function
+  to the half-plane Re(s) &gt; 0, except for its simple pole at s = 1.
+<br><br>In his 1859 paper Riemann proved the so-called functional equation
 
 \begin{equation}
 \zeta(s) = 2^s \pi^{s-1}sen(\frac{\pi s}{2})\Gamma(1-s)\zeta(1-s)
 \end{equation}
 
 where  $\Gamma(s)$ is the gamma function. See proof  <a href="https://en.wikipedia.org/wiki/Riemann_zeta_function">here</a>.
+<br><br>
+The functional equation provides a
+  <a href="https://en.wikipedia.org/wiki/Meromorphic_function"
+     target="_blank"
+     rel="noopener noreferrer">
+     meromorphic
+  </a>
+  continuation of the zeta function to the entire complex plane, with a simple pole at
+  <em>s</em> = 1.
 
-This equation provides further analytical extension of the $\zeta(s)$ function to Re(s) &lt; 0.
-
+The functional equation provides a meromorphic continuation of the zeta function to the entire complex plane, with a simple pole at s = 1.
 <br><br>
 
 
@@ -254,11 +265,9 @@ p_iter = pyprocessing(1)
 P = parallel(p_iter=p_iter)
 def f(t): 
     #var('t')
-    x0 = .5
     return zeta(x0+t*I).real()
 def g(t): 
     #var('t')
-    x0 = .5
     return zeta(x0+t*I).imag()
 t = [i/20 for i in range(20*t_min,20*t_max)]
 u = list(sorted(P(f)(list(t))));
@@ -286,7 +295,7 @@ anim.show(delay=30, iterations=2)
 <p style="color:black;font-size:30px;"> 
 <br> <br>
 
-The complexity of the Riemann $\zeta$ function includes very close pairs of zeros called  <a href="https://en.wikipedia.org/wiki/Lehmer_pair"> Lemher pairs </a> after Derrick Henry Lehmer, who discovered in 1956 the pair of zeros ilustrated on the next plot:
+The complexity of the Riemann $\zeta$ function includes very close pairs of zeros called  <a href="https://en.wikipedia.org/wiki/Lehmer_pair"> Lehmer pairs </a> after Derrick Henry Lehmer, who discovered in 1956 the pair of zeros illustrated on the next plot:
 
 
 \begin{aligned}&{s=\tfrac {1}{2}}+i\,7005.06266\dots \\[4pt]&{s=\tfrac {1}{2}}+i\,7005.10056\dots \end{aligned}
@@ -306,7 +315,7 @@ p.show(gridlines=True,figsize=[6,6])
 <p style="color:black;font-size:30px;"> 
 <br> <br>
 
-The plot below shows the absolute values of $\zeta(s)$. The first 6 zeroes can be seen symmetric at  $Im(s) = - Im(s)$ on the $Re(s) = 1/2$ <i>critical line</i>. You can vary the values of $x_0 = Re(s)$ and $t_{max}$.
+The plot below shows the absolute values of $\zeta(s)$. The first 6 zeros can be seen symmetric at  $Im(s) = - Im(s)$ on the $Re(s) = 1/2$ <i>critical line</i>. You can vary the values of $x_0 = Re(s)$ and $t_{max}$.
 
 </p>
 
@@ -324,7 +333,17 @@ p.show(frame=True, gridlines='minor',title=r'Plot of $|\zeta(%f + it)|$' %(x0) ,
 <p style="color:black;font-size:30px;"> 
 <br> <br>
 
-The following plot shows the real part (green) and imaginary part (red) of $\zeta(s)$. The first 6 zeroes can be seen at  the coincidences of the zeroes  of these two curves. If you use $x_0 \neq \frac{1}{2}$ the zeroes of these two curves never coincide if the Riemann hypothesis is true. 
+The following plot shows the real part (green) and imaginary part (red) of $\zeta(s)$. The first 6 zeroes can be seen at  the coincidences of the zeroes  of these two curves. 
+
+<br>
+If the Riemann hypothesis is true, the real and imaginary parts of
+  <em>&zeta;(s)</em> cannot vanish simultaneously on a vertical line
+  <em>Re</em>(<em>s</em>) = <em>x</em><sub>0</sub>, provided
+  0 &lt; <em>x</em><sub>0</sub> &lt; 1 and
+  <em>x</em><sub>0</sub> &ne; 1/2.
+
+  <br>
+
 
 </p>
 
@@ -360,7 +379,7 @@ p.show(title =r'Plot of $\zeta(x+it)$',fontsize=15, figsize=8)
 
 
 
-<p style="color:black;font-size:30px;"> The following plot is similar to the previous one but the Riemann $\zeta$ function is plotted on top of the contour plots.The color scheme of this plot is known as <a href="https://en.wikipedia.org/wiki/Domain_coloring">  domain coloring</a>( which is commonly used to represent complex functions by assigning a color to each point of the complex plane.
+<p style="color:black;font-size:30px;"> The following plot is similar to the previous one but the Riemann $\zeta$ function is plotted on top of the contour plots.The color scheme of this plot is known as <a href="https://en.wikipedia.org/wiki/Domain_coloring">  domain coloring</a> (which is commonly used to represent complex functions by assigning a color to each point of the complex plane.
 
 </p>
 
@@ -412,32 +431,177 @@ For the purpose of calculation, we use the <i>exponential integral function</i> 
 
 
         <div class="compute" style="text-align:left; margin-left: 10%;"><script type="text/x-sage">
+# ============================================================
+# Prime Counting Function pi(x)
+# Riemann Explicit Formula
+# ============================================================
 
-zeta_zeros=[14.134725142,21.022039639,25.010857580,30.424876126,32.935061588,37.586178159,40.918719012,43.327073281,
-            48.005150881,49.773832478,52.970321478,56.446247697];
-n_zeros = 9
-X_max = 50.
-var('x')
-def pi( x ):
-  n_terms = 10
-  Mu = [moebius(m) for m in range(n_terms)]
-  pi0 = 0
-  for k in range(1,n_terms):
-    x1 = x**(1/(k))
-    pi0 += Mu[k] / k *J(x1)
-  return float(pi0)
-def J ( x ):
-  sumEi = 0
-  for k in srange(n_zeros):
-    z0 = .5+zeta_zeros[k]*I
-    sumEi += 2*(Ei(z0*log(x)).real())
-  return li(x) - sumEi - log(2.)
-p=plot(prime_pi (x),(x,2,X_max),color='blue',legend_label='Prime Counting Function', legend_color='blue',
-       axes_labels=['$x$', r'Number of Primes $\leq x$'])
-p += plot(x/log(x),(x,2,X_max),color='red',legend_label=r'$\frac{x}{log(x)}$', legend_color='red')
-p += plot(Li(x),(x,2,X_max),color='green',linestyle='--',legend_label='Li(x)', legend_color='green')
-p += plot(pi,2.,X_max,color='black',linestyle='--',legend_label=r'$\pi(x)$ with %i zeros' %(n_zeros), legend_color='black')
-p.show(gridlines='minor',title=r'Prime-Counting Function from %i to %i' %(2,X_max),figsize=[9,6])</script></div>
+# Ceros positivos de la parte imaginaria de zeta(s)
+zeta_zeros = [
+    14.134725141735,
+    21.022039638772,
+    25.010857580146,
+    30.424876125860,
+    32.935061587739,
+    37.586178158826,
+    40.918719012147,
+    43.327073280915,
+    48.005150881167,
+    49.773832477672,
+    52.970321477714,
+    56.446247697063,
+    59.347044003,
+    60.831778524609,
+    65.112544048082,
+    67.079810529494,
+    69.546401711174,
+    72.067157674481,
+    75.704690699084,
+    77.144840068875
+]
+
+# Número de ceros de Riemann utilizados
+n_zeros = len(zeta_zeros)
+
+# Número de términos en la inversión de Möbius
+n_terms = 10
+
+# Intervalo de la gráfica
+X_min = 2.0
+X_max = 50.0
+
+# Número de puntos para graficar
+N_points = 200
+
+
+# ============================================================
+# Función J(x)
+# ============================================================
+
+def J_Riemann(x):
+
+    sumEi = 0.0
+
+    for k in range(n_zeros):
+
+        rho = 0.5 + zeta_zeros[k]*I
+
+        term = Ei(rho*log(x))
+
+        sumEi += 2.0 * term.real()
+
+    result = li(x) - sumEi - log(2.0)
+
+    return float(result)
+
+
+# ============================================================
+# Función pi(x) mediante inversión de Möbius
+# ============================================================
+
+def pi_Riemann(x):
+
+    pi0 = 0.0
+
+    for k in range(1, n_terms + 1):
+
+        mu = moebius(k)
+
+        if mu != 0:
+
+            x1 = x**(1.0/k)
+
+            pi0 += float(mu)/k * J_Riemann(x1)
+
+    return float(pi0)
+
+
+# ============================================================
+# Función de error
+# ============================================================
+
+def error_Riemann(x):
+
+    return pi_Riemann(x) - prime_pi(x)
+
+
+# ============================================================
+# Calcular puntos antes de graficar
+# ============================================================
+
+xs = [
+    X_min + i*(X_max-X_min)/N_points
+    for i in range(N_points + 1)
+]
+
+# Aproximación de Riemann
+ys_Riemann = [
+    pi_Riemann(t)
+    for t in xs
+]
+
+# Aproximación x/log(x)
+ys_PNT = [
+    t/log(t)
+    for t in xs
+]
+
+# Integral logarítmica Li(x)
+ys_Li = [
+    float(Li(t))
+    for t in xs
+]
+
+
+# ============================================================
+# Gráfica de pi(x)
+# ============================================================
+
+p = plot(
+    prime_pi(x),
+    (x, X_min, X_max),
+    color='blue',
+    legend_label=r'$\pi(x)$ exact',
+    legend_color='blue',
+    plot_points=200
+)
+
+# x/log(x)
+p += line(
+    list(zip(xs, ys_PNT)),
+    color='red',
+    legend_label=r'$x/\log(x)$',
+    linestyle='-'
+)
+
+# Li(x)
+p += line(
+    list(zip(xs, ys_Li)),
+    color='green',
+    legend_label=r'$\operatorname{Li}(x)$',
+    linestyle='--'
+)
+
+# Fórmula explícita de Riemann
+p += line(
+    list(zip(xs, ys_Riemann)),
+    color='black',
+    legend_label=r'$\pi(x)$ Riemann (%i zeros)' % n_zeros,
+    linestyle='--'
+)
+
+# Mostrar gráfica
+p.show(
+    gridlines='minor',
+    title=r'Prime-Counting Function',
+    axes_labels=[
+        '$x$',
+        r'Number of Primes $\leq x$'
+    ],
+    figsize=[9, 6]
+)
+
+</script></div>
 <br><br><br><br><br><br>
 
 
