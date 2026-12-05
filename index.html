@@ -3,7 +3,7 @@
 <head>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/5.5.0/math.min.js" type="text/javascript"></script>
 <script type="text/x-mathjax-config">MathJax.Hub.Config({tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}});</script>
-<script type="text/javascript"src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS-MML_HTMLorMML"></script>  
+
 
 
 
@@ -24,16 +24,57 @@
 </head>
 <body>
 <div id="block_container"  style="background-color: #00b5e2; margin-left:10%; margin-right:10%;">
-    <p> </p>
-    <p> </p>
+
     <br>
         <h1> Visualization of the Riemann Zeta Function</h1>
         <h2> CIIEC-BUAP</h2>
-  <p style="font-size: 30px; margin-left: 80%;">March 30, 2023 </p>
-        <p style="font-size: 20px; margin-left: 80%;"><a href="https://github.com/lvillasen/Riemann-Zeta-Function" >Source Code</a> </p>
+  <p style="font-size: 30px; text-align: right; margin-bottom: 0;">
+
+    March 30, 2023
+
+</p>
+
+<p style="font-size: 30px; text-align: right; margin-top: 0;">
+
+    Revised version: November 30, 2026
+
+</p>
+        <p style="font-size: 30px; text-align: right;"><a href="https://github.com/lvillasen/Riemann-Zeta-Function" >Source Code</a> </p>
         
-        <hr>
-	<p style="color:black;font-size:30px;">
+
+<h2 style="font-size:32px;
+
+           padding-bottom:8px;
+
+           margin-top:40px;">
+
+    1. Introduction
+
+</h2>
+        <p class="parrafo">
+
+
+            The distribution of prime numbers is one of the most fascinating subjects in mathematics. Although prime numbers appear irregularly along the number line, their distribution follows deep mathematical patterns. In 1859, Bernhard Riemann introduced a groundbreaking approach to understanding these patterns through the Riemann zeta function and its non-trivial zeros.
+
+In this page, we explore the connection between the zeros of the Riemann zeta function and the distribution of prime numbers. Using Riemann’s explicit formula, we numerically approximate the prime-counting function $\pi(x)$ and compare the results with the exact prime-counting function and the asymptotic approximations provided by the Prime Number Theorem. This provides a visual illustration of how the zeros of the zeta function encode information about the distribution of prime numbers.
+
+<br> <br>
+    Since JavaScript is not designed for advanced symbolic and numerical mathematics, we use <a href="https://www.sagemath.org/" target="_blank" rel="noopener noreferrer">SageMath</a>, a free and open-source mathematics software system. You can  modify the code directly in the <a href="https://sagecell.sagemath.org/?q=iyqcsn" target="_blank" rel="noopener noreferrer">SageMath cells</a>.
+
+
+</p>
+
+
+<h2 style="font-size:32px;
+
+           padding-bottom:8px;
+
+           margin-top:40px;">
+
+    2. Mathematical Background and Visualizations
+
+</h2>
+	<p class="parrafo">
    
 
 <a href="https://en.wikipedia.org/wiki/Leonhard_Euler">Leonhard Euler</a> (1707 - 1783) introduced the $\zeta (s)$ function for real values s, defined as
@@ -67,7 +108,12 @@ the so-called Euler product formula:
 See proof  <a href="https://en.wikipedia.org/wiki/Proof_of_the_Euler_product_formula_for_the_Riemann_zeta_function">here</a>.
 <br><br>
 
- <a href="https://en.wikipedia.org/wiki/Bernhard_Riemann">Bernhard Riemann</a>  introduced new ideas and new techniques to study number theory in an analytic way in a <a href="https://www.claymath.org/sites/default/files/ezeta.pdf">paper</a> that  he presented to the Berlin Academy of Sciences in 1859. He generalized the $\zeta(s)$ function to complex numbers $s$ 
+
+<a href="https://en.wikipedia.org/wiki/Carl_Friedrich_Gauss">Carl Friedrich Gauss</a> (1777 – 1855) made pioneering contributions to the study of prime numbers. Through his examination of extensive numerical tables, he observed that the density of primes decreases approximately as the reciprocal of the natural logarithm of their magnitude. This observation led him to conjecture that the number of primes not exceeding x could be approximated by the logarithmic integral Li(x). This remarkable insight anticipated what is now known as the <a href=https://en.wikipedia.org/wiki/Prime_number_theorem">Prime Number Theorem</a>, which was independently proved by Hadamard and de la Vallée Poussin in 1896.
+
+<br><br>
+
+ <a href="https://en.wikipedia.org/wiki/Bernhard_Riemann">Bernhard Riemann</a> (1826 – 1866) introduced new ideas and new techniques to study number theory in an analytic way in a <a href="https://webhomes.maths.ed.ac.uk/~v1ranick/papers/riemannprimeng.pdf">paper</a> that  he presented to the Berlin Academy of Sciences in 1859. He generalized the $\zeta(s)$ function to complex numbers $s$ 
 
 
 \begin{equation*}
@@ -127,15 +173,16 @@ i.e.,
 \zeta(s) = \frac{1}{1-2^{1-s}}\eta(s)
 \end{equation}
 
-providing an <a href="https://en.wikipedia.org/wiki/Analytic_continuation">analytic continuation</a> of the $\zeta(s)$ function to Re(s) &gt; 0.
 
-<br><br>
-  This representation provides an analytic continuation of the Riemann zeta function
-  to the half-plane Re(s) &gt; 0, except for its simple pole at s = 1.
+This representation provides an <a href="https://en.wikipedia.org/wiki/Analytic_continuation">analytic continuation</a> of the Riemann $\zeta(s)$ function to the half-plane Re(s) &gt; 0, except for its simple pole at s = 1.
+
+The apparent singularities at the zeros of the denominator, except at s = 1, are removable, i.e., at each of these points (except <code>s = 1</code>) the numerator <code>&eta;(s)</code> also vanishes. As a result, the singularity is only apparent and the limit exists. The zeta function has a single simple pole at $s=1$, with residue 1.
+
+
 <br><br>In his 1859 paper Riemann proved the so-called functional equation
 
 \begin{equation}
-\zeta(s) = 2^s \pi^{s-1}sen(\frac{\pi s}{2})\Gamma(1-s)\zeta(1-s)
+\zeta(s) = 2^s \pi^{s-1}sin(\frac{\pi s}{2})\Gamma(1-s)\zeta(1-s)
 \end{equation}
 
 where  $\Gamma(s)$ is the gamma function. See proof  <a href="https://en.wikipedia.org/wiki/Riemann_zeta_function">here</a>.
@@ -144,12 +191,11 @@ The functional equation provides a
   <a href="https://en.wikipedia.org/wiki/Meromorphic_function"
      target="_blank"
      rel="noopener noreferrer">
-     meromorphic
-  </a>
-  continuation of the zeta function to the entire complex plane, with a simple pole at
-  <em>s</em> = 1.
+     meromorphic</a>
+  continuation of the zeta function to the entire complex plane. 
 
-The functional equation provides a meromorphic continuation of the zeta function to the entire complex plane, with a simple pole at s = 1.
+  
+
 <br><br>
 
 
@@ -165,24 +211,24 @@ The extended $\zeta(s)$ function can therefore be represented in the following w
 \zeta(s) =
 \begin{cases}
   \sum_{n=1}^{\infty}\frac{1}{n^s} , \text{ if Re(s) > 1 } \\
-  \frac{1}{1-2^{1-s}}\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^s}, \text{ if Re(s) > 0 } \\
-  2^s \pi^{s-1}sen(\frac{\pi s}{2})\Gamma(1-s)\zeta(1-s), \text{ if Re(s) < 0 } \\
+  \frac{1}{1-2^{1-s}}\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^s}, \text{ if \( \operatorname{Re} \)(s) > 0 } \\
+  2^s \pi^{s-1}sin(\frac{\pi s}{2})\Gamma(1-s)\zeta(1-s), \text{ if Re(s) < 0 } \\
 \end{cases}
 \end{equation}
 
 
     <br><br>
-     Riemann conjectured that all the non-trivial zeros of the $\zeta$ function lie along the line $x=\frac{1}{2}$, this so-called <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a> has resisted  proof for more than 164 years and constitutes one of the most important open problems in pure mathematics. 
-<br><br>
-    The Riemann hypothesis is one of the <a href="https://www.claymath.org/millennium-problems">seven millennium Prize Problems</a> established by the <a href="https://www.claymath.org/millennium-problems/millennium-prize-problems">Clay Mathematics Institute</a>.
+    Riemann conjectured that all the non-trivial zeros of the $\zeta(s)$ function lie on the vertical line Re(s) = $\frac{1}{2}$, now known as the critical line. This so-called <a href="https://en.wikipedia.org/wiki/Riemann_hypothesis">Riemann hypothesis</a> has resisted  proof for more than 167 years and constitutes one of the most important open problems in pure mathematics. 
+ It is one of the <a href="https://www.claymath.org/millennium-problems">seven millennium Prize Problems</a> established by the <a href="https://www.claymath.org/millennium-problems/millennium-prize-problems">Clay Mathematics Institute</a>.
 <br>
 
-<hr>
-    <p style="color:black;font-size:30px;">
+
+    <p class="parrafo">
+   
 The next plot displays the value of $\zeta(x_0+it)$, along the line $Re(s)=x_0$, you can change the values of $x_0$ and $t_{min}$. The code to evaluate $\zeta(x_0+it)$ was taken from <a href="https://github.com/prajwalsouza/Complex-Functions">here</a>. Valid for $-600 < t_{min} < 600$.
 </p>
 
-<hr>
+
     <div id="block_container" style="text-align:center;">
             <label style="font-size: 20pt;">$x_0$: </label>
         <input id="valor_x" value="0.5" type="text" onchange="Plot()">
@@ -198,8 +244,7 @@ The next plot displays the value of $\zeta(x_0+it)$, along the line $Re(s)=x_0$,
 
             <br> <br>
 
-<p style="color:black;font-size:30px;"> Since JavaScript is not well suited for advanced mathematics, we now turn to <a href="https://www.sagemath.org/">Sage</a> which is a free, open-source math software. You can modify the code in the following <a href="https://sagecell.sagemath.org/?q=iyqcsn"> SageMathCells</a>.
-<br> <br>
+<p class="parrafo">
 
     The plot below shows the spiral convergence of the approximation to $\zeta(s)$ given by
 \begin{equation*}
@@ -232,23 +277,37 @@ print('k = ',k,'\n','zeta(',s,') = ',zeta(s).n(),'\n','Approx Value for Zeta(s) 
 </script></div>
 
 
-<p style="color:black;font-size:30px;"> 
+<p class="parrafo">
+   
 
     The plot below shows $\zeta(x_0+it)$ along the line $s=x_0$, you can change $x_0$,$t_{min}$ and $t_{max}$. 
 </p>
 
 <div class="compute" style="text-align:left; margin-left: 10%;"><script type="text/x-sage">
 
-x0 = .5;t_min = -20;t_max = 100
-#var('t')
-p=line([[zeta(x0+t/20*I).real(), zeta(x0+t/20*I).imag()] for t in range(1,20*t_max)],color="blue",aspect_ratio=1)
-p.axes_labels([r'$\zeta_{re}$',r'$\zeta_{im}$'])
+x0 = .5; t_min = -20; t_max = 100
+ts = [t/20.0 for t in range(20*t_min, 20*t_max+1)]
+p = line(
+    [(zeta(x0+t*I).real(), zeta(x0+t*I).imag())
+     for t in ts],
+    color="blue",
+    aspect_ratio=1
+)
+p.axes_labels([
+    r'$\operatorname{Re}\zeta(x_0+it)$',
+    r'$\operatorname{Im}\zeta(x_0+it)$'
+])
 p.set_axes_range(-2, 8, -5, 5)
-p.show(gridlines=True,title=r'$\zeta(%f+it)$ for $t$ from %i to %i' %(x0,t_min,t_max), figsize=(8,6))
-
+p.show(
+    gridlines=True,
+    title=r'$\zeta(%f+it)$ for $t$ from %i to %i'
+          %(x0,t_min,t_max),
+    figsize=(8,6)
+)
 </script></div>
 
-<p style="color:black;font-size:30px;"> 
+<p class="parrafo">
+   
 
 <br> <br>
 
@@ -257,33 +316,57 @@ You can change the parameters for the following animation in SageMath, similar t
 
 <div class="compute" style="text-align:left; margin-left: 10%;"><script type="text/x-sage">
 
-x0 = .5;t_min = 0;t_max = 50
-#var('t')
-p=[]
-from sage.parallel.multiprocessing_sage import pyprocessing
-p_iter = pyprocessing(1)
-P = parallel(p_iter=p_iter)
-def f(t): 
-    #var('t')
-    return zeta(x0+t*I).real()
-def g(t): 
-    #var('t')
-    return zeta(x0+t*I).imag()
-t = [i/20 for i in range(20*t_min,20*t_max)]
-u = list(sorted(P(f)(list(t))));
-v = list(sorted(P(g)(list(t))));
-x1 = [u[i][1] for i in range(len(t))]
-y1 = [v[i][1] for i in range(len(t))]
-for t in range(t_min+1,t_max):
-    p2 = plot(line2d(zip(x1[0:(t-1)*10],y1[0:(t-1)*10]),aspect_ratio=1,color='aqua'))
-    p2 += plot(line2d(zip(x1[(t-1)*10:t*10],y1[(t-1)*10:t*10]),aspect_ratio=1,color='blue'))
-    p2 += points((x1[t*10-1],y1[t*10-1]),frame=True,axes=True,gridlines='True')
+x0 = 0.5
+t_min = 0
+t_max = 50
 
-    p2 += text('t = ' + str(t+1),(5,3),background_color='aqua')
-    p2.axes_labels([r'Re($\zeta(%f+it)$)'%x0,r'Im($\zeta(%f+it)$)'%x0])
-    p2.set_axes_range(-2, 8, -5, 5)
-    p.append(p2)
-anim = animate(p)
+# Valores de t
+T = [i/20 for i in range(20*t_min, 20*t_max + 1)]
+
+# ζ(1/2 + it)
+z = [zeta(x0 + I*t) for t in T]
+
+x1 = [zz.real() for zz in z]
+y1 = [zz.imag() for zz in z]
+
+frames = []
+
+# Un fotograma por cada unidad de t
+for k in range(1, t_max):
+
+    idx = k * 20  # 20 puntos por unidad
+
+    p = line(
+        list(zip(x1[:idx], y1[:idx])),
+        color='blue',
+        thickness=2,
+        aspect_ratio=1
+    )
+
+    p += point(
+        (x1[idx-1], y1[idx-1]),
+        color='red',
+        size=30
+    )
+
+    p += text(
+        "t = {}".format(k),
+        (5, 3),
+        background_color='white'
+    )
+
+    x0str = f"{x0:.3f}".rstrip('0').rstrip('.')
+
+    p.axes_labels([
+    rf'Re($\zeta({x0str}+it)$)',
+    rf'Im($\zeta({x0str}+it)$)'
+])
+
+    p.set_axes_range(-2, 8, -5, 5)
+
+    frames.append(p)
+
+anim = animate(frames)
 anim.show(delay=30, iterations=2)
 
 </script></div>
@@ -292,7 +375,8 @@ anim.show(delay=30, iterations=2)
 
 
 
-<p style="color:black;font-size:30px;"> 
+<p class="parrafo">
+   
 <br> <br>
 
 The complexity of the Riemann $\zeta$ function includes very close pairs of zeros called  <a href="https://en.wikipedia.org/wiki/Lehmer_pair"> Lehmer pairs </a> after Derrick Henry Lehmer, who discovered in 1956 the pair of zeros illustrated on the next plot:
@@ -312,7 +396,8 @@ p.show(gridlines=True,figsize=[6,6])
 </script></div>
 
 
-<p style="color:black;font-size:30px;"> 
+<p class="parrafo">
+   
 <br> <br>
 
 The plot below shows the absolute values of $\zeta(s)$. The first 6 zeros can be seen symmetric at  $Im(s) = - Im(s)$ on the $Re(s) = 1/2$ <i>critical line</i>. You can vary the values of $x_0 = Re(s)$ and $t_{max}$.
@@ -330,10 +415,13 @@ p.show(frame=True, gridlines='minor',title=r'Plot of $|\zeta(%f + it)|$' %(x0) ,
 </script></div>
 
 
-<p style="color:black;font-size:30px;"> 
+<p class="parrafo">
+   
 <br> <br>
 
-The following plot shows the real part (green) and imaginary part (red) of $\zeta(s)$. The first 6 zeroes can be seen at  the coincidences of the zeroes  of these two curves. 
+<p class="parrafo">
+
+The following plot shows the real part (blue) and imaginary part (red) of $\zeta(s)$. The first 6 zeroes can be seen at  the coincidences of the zeroes  of these two curves. 
 
 <br>
 If the Riemann hypothesis is true, the real and imaginary parts of
@@ -360,7 +448,8 @@ p.show(frame=True, gridlines='minor',title=r'Plot of $\zeta(%f + it)$' %(x0) ,fo
 </script></div>
 
 
-<p style="color:black;font-size:30px;"> The  next plot shows contours of the points where the real part of $\zeta(s)$ is zero (green) and the imaginary part of $\zeta(s)$ is zero (red). The zeros of $\zeta(s)$ are at the intersections of the green and red lines. The so-called trivial zeros are at s =-2,-4, ... The non-trivial zeros occur in the strip $0 \lt Re(s) \lt 1$, located symmetrically above and below the real axis. The first zeros were computed by Riemann by means of the now known as the <a href="https://en.wikipedia.org/wiki/Riemann%E2%80%93Siegel_formula">Riemann-Siegel formula</a>. Riemann noticed that they lie on the vertical line $Re(s) = \frac{1}{2}$  and $Im(s) $ = 14.134725142,  21.022039639 and 25.01085758. The dashed line is the <i>critical line</i>.
+<p class="parrafo">
+   The  next plot shows contours of the points where the real part of $\zeta(s)$ is zero (blue) and the imaginary part of $\zeta(s)$ is zero (red). The zeros of $\zeta(s)$ are at the intersections of the blue and red contours. The so-called trivial zeros are at s =-2,-4, ... The non-trivial zeros occur in the strip $0 \lt Re(s) \lt 1$, located symmetrically above and below the real axis. The first zeros were computed by Riemann by means of the now known as the <a href="https://en.wikipedia.org/wiki/Riemann%E2%80%93Siegel_formula">Riemann-Siegel formula</a>. Riemann noticed that they lie on the vertical line $Re(s) = \frac{1}{2}$  and $Im(s) $ = 14.134725142,  21.022039639 and 25.01085758. The dashed line is the <i>critical line</i>.
 
 </p>
 
@@ -379,7 +468,8 @@ p.show(title =r'Plot of $\zeta(x+it)$',fontsize=15, figsize=8)
 
 
 
-<p style="color:black;font-size:30px;"> The following plot is similar to the previous one but the Riemann $\zeta$ function is plotted on top of the contour plots.The color scheme of this plot is known as <a href="https://en.wikipedia.org/wiki/Domain_coloring">  domain coloring</a> (which is commonly used to represent complex functions by assigning a color to each point of the complex plane.
+<p class="parrafo">
+   The following plot is similar to the previous one but the Riemann $\zeta$ function is plotted on top of the contour plots.The color scheme of this plot is known as <a href="https://en.wikipedia.org/wiki/Domain_coloring">  domain coloring</a> (which is commonly used to represent complex functions by assigning a color to each point of the complex plane.
 
 </p>
 
@@ -397,37 +487,96 @@ p.show(title =r'Plot of $\zeta(x+it)$',fontsize=15, figsize=8)
 
 </script></div>
         
-<p style="color:black;font-size:30px;">
+<p class="parrafo">
+   
 
 
-        Riemann also derived an exact formula for the prime-counting function, $\pi(x)$, which gives the number of prime numbers $\leq x$  in terms of the zeros of the zeta function 
+        Riemann also derived an exact formula for the prime-counting function, $\pi(x)$, which gives the number of prime numbers $\leq x$ in terms of the non-trivial zeros of the zeta function:
 
-
-
-        \begin{equation*}
-
-{\displaystyle  {\pi} (x)=\sum_{n=1}^{\infty }{\frac {\mu (n)}{n}}\displaystyle {J} (x^{1/n})}
-\\
-{\displaystyle J(x)=\displaystyle {Li} (x)-\sum _{\rho }\displaystyle {Li} (x^{\rho })-\ln 2+\int _{x}^{\infty }{\frac {dt}{t\left(t^{2}-1\right)\ln t}}.}
-\\
-\end{equation*}
-
-where the sum is over the non-trivial zeros of the $\zeta$ function, including those for $t<0$, and the logarithmic integral Li(x) is
 \begin{equation*}
-Li(x)={\large\int_{\small 2}^{\small x}\frac{1}{\ln(t)}}dt
+{\displaystyle \pi(x)=\sum_{n=1}^{\infty}\frac{\mu(n)}{n}J(x^{1/n})}
 \end{equation*}
 
-For the purpose of calculation, we use the <i>exponential integral function</i>  defined as $Ei(\ln(x))=li(x)$.
+where
 
+\begin{equation*}
+{\displaystyle J(x)=\operatorname{li}(x)-\sum_{\rho}\operatorname{li}(x^{\rho})-\ln 2+
+\int_x^\infty\frac{dt}{t(t^2-1)\ln t}.}
+\end{equation*}
+
+Here, $\mu(n)$ is the Möbius function, and the sum is taken over all non-trivial zeros $\rho$ of the Riemann zeta function, including those with negative imaginary parts.
 
 </p>
 
-<p style="color:black;font-size:30px;">The plot below shows
- the <i>prime-counting function</i> $\pi(x)$ in blue, approximated to the first $n\_zeros$ as shown above, and the two asymptotic curves $Li(x)$ and $\frac{x}{\log(x)}$.
+<p class="parrafo">
+   
+The logarithmic integral function, denoted by $\operatorname{li}(x)$, plays an important role in number theory because it provides a remarkably accurate approximation to the prime-counting function $\pi(x)$. It is defined in terms of the exponential integral function as
+
+\begin{equation*}
+\operatorname{li}(x)=\operatorname{Ei}(\ln x),
+\end{equation*}
+
+where $\operatorname{Ei}(z)$ is the exponential integral function, defined for positive real arguments using the Cauchy principal value:
+
+\begin{equation*}
+\operatorname{Ei}(\ln x)=
+\operatorname{PV}\int_{-\infty}^{\ln x}\frac{e^u}{u}du.
+
+\end{equation*}
+
+Equivalently, using the substitution $t=e^u$, the logarithmic integral can be expressed as
+
+\begin{equation*}
+\operatorname{li}(x)=
+\operatorname{PV}\int_0^x\frac{dt}{\ln t} = \lim_{\varepsilon \to 0}
+\left[
+\int_{0}^{1-\varepsilon} \frac{dt}{\ln(t)}
++
+\int_{1+\varepsilon}^{x} \frac{dt}{\ln(t)}
+\right]
+\end{equation*}
+
+The Cauchy principal value is necessary because the integrand has a singularity at $t=1$.  Some authors use
+
+\begin{equation*}
+Li(x)=\int_{2}^{x}\frac{dt}{\ln(t)} = li(x) - 1.0451637801...
+\end{equation*}
 
 
+<p class="parrafo">
+   
+    The Prime Number Theorem describes the asymptotic distribution of prime numbers. It states that the number of primes less than or equal to $x$, denoted by $\pi(x)$, approaches $\frac{x}{\ln(x)}$ as $x$ tends to infinity, in the sense that
+
+\begin{equation*}
+\lim_{x\to\infty}\frac{\pi(x)}{x/\ln(x)}=1.
+\end{equation*}
+
+In other words, for sufficiently large values of $x$, the function $\frac{x}{\ln(x)}$ provides an increasingly accurate approximation to the number of primes not exceeding $x$. An even more accurate approximation is given by the logarithmic integral $\operatorname{li}(x)$, which satisfies
+
+\begin{equation*}
+\pi(x)\sim\operatorname{li}(x)\sim\frac{x}{\ln(x)}.
+\end{equation*}
 
 </p>
+
+<p class="parrafo">
+   
+For numerical calculations, we approximate the sum over the non-trivial zeros using a finite number of zeros. In the calculations below, we assume the Riemann Hypothesis, so that the zeros are represented as $\rho=\frac{1}{2}+i\gamma$.
+
+</p>
+
+<p class="parrafo">
+   
+    The plot below shows four representations of the prime-counting function.
+The blue curve represents the exact prime-counting function $\pi(x)$, calculated by counting the prime numbers less than or equal to $x$.
+
+The black dashed curve represents an approximation obtained from Riemann’s explicit formula, using the first $n$ positive non-trivial zeros of the Riemann zeta function. The Riemann Hypothesis is assumed in this numerical approximation.
+
+For comparison, the green curve represents the logarithmic integral $\operatorname{li}(x)$, while the red curve represents the asymptotic approximation $\frac{x}{\ln(x)}$ from the Prime Number Theorem.
+
+</p>
+
+
 
 
         <div class="compute" style="text-align:left; margin-left: 10%;"><script type="text/x-sage">
@@ -436,7 +585,7 @@ For the purpose of calculation, we use the <i>exponential integral function</i> 
 # Riemann Explicit Formula
 # ============================================================
 
-# Ceros positivos de la parte imaginaria de zeta(s)
+# Positive ordinates of the non-trivial zeros of zeta(s)
 zeta_zeros = [
     14.134725141735,
     21.022039638772,
@@ -460,73 +609,73 @@ zeta_zeros = [
     77.144840068875
 ]
 
-# Número de ceros de Riemann utilizados
+# Number of positive zeros used
 n_zeros = len(zeta_zeros)
 
-# Número de términos en la inversión de Möbius
-n_terms = 10
-
-# Intervalo de la gráfica
+# Plot interval
 X_min = 2.0
 X_max = 50.0
 
-# Número de puntos para graficar
+# Number of points
 N_points = 200
 
 
 # ============================================================
-# Función J(x)
+# Correction integral
+# ============================================================
+
+def correction_integral(x):
+
+    def f(u):
+        if u == 0:
+            return 0.0
+        return u / ((1-u^2)*log(u))
+
+    return -numerical_integral(f, 0, 1/x)[0]
+
+
+# ============================================================
+# Riemann's J function
 # ============================================================
 
 def J_Riemann(x):
-
     sumEi = 0.0
-
     for k in range(n_zeros):
-
         rho = 0.5 + zeta_zeros[k]*I
-
         term = Ei(rho*log(x))
-
         sumEi += 2.0 * term.real()
-
-    result = li(x) - sumEi - log(2.0)
-
+    result = (
+        Ei(log(x))
+        - sumEi
+        - log(2.0)
+        + correction_integral(x)
+    )
     return float(result)
 
 
 # ============================================================
-# Función pi(x) mediante inversión de Möbius
+# Prime counting function using Mobius inversion
 # ============================================================
 
 def pi_Riemann(x):
-
     pi0 = 0.0
-
-    for k in range(1, n_terms + 1):
-
+    max_terms = floor(log(x)/log(2))
+    for k in range(1, max_terms + 1):
         mu = moebius(k)
-
         if mu != 0:
-
             x1 = x**(1.0/k)
-
             pi0 += float(mu)/k * J_Riemann(x1)
-
     return float(pi0)
 
-
 # ============================================================
-# Función de error
+# Error function
 # ============================================================
 
 def error_Riemann(x):
-
     return pi_Riemann(x) - prime_pi(x)
 
-
 # ============================================================
-# Calcular puntos antes de graficar
+# Calculate plotting points
 # ============================================================
 
 xs = [
@@ -534,43 +683,45 @@ xs = [
     for i in range(N_points + 1)
 ]
 
-# Aproximación de Riemann
+# Riemann approximation
 ys_Riemann = [
     pi_Riemann(t)
     for t in xs
 ]
 
-# Aproximación x/log(x)
+# Prime Number Theorem approximation
 ys_PNT = [
     t/log(t)
     for t in xs
 ]
 
-# Integral logarítmica Li(x)
+# Offset logarithmic integral Li(x)
+
 ys_Li = [
-    float(Li(t))
+    float(Ei(log(t)))
     for t in xs
 ]
 
 
 # ============================================================
-# Gráfica de pi(x)
+# Plot
 # ============================================================
 
+# Exact prime counting function
 p = plot(
-    prime_pi(x),
-    (x, X_min, X_max),
+    prime_pi,
+    X_min,
+    X_max,
     color='blue',
     legend_label=r'$\pi(x)$ exact',
-    legend_color='blue',
-    plot_points=200
+    legend_color='blue'
 )
 
 # x/log(x)
 p += line(
     list(zip(xs, ys_PNT)),
     color='red',
-    legend_label=r'$x/\log(x)$',
+    legend_label=r'$x/\ln(x)$',
     linestyle='-'
 )
 
@@ -582,15 +733,15 @@ p += line(
     linestyle='--'
 )
 
-# Fórmula explícita de Riemann
+# Riemann explicit formula
 p += line(
     list(zip(xs, ys_Riemann)),
     color='black',
-    legend_label=r'$\pi(x)$ Riemann (%i zeros)' % n_zeros,
+    legend_label=r'Riemann approximation (%i zeros)' % n_zeros,
     linestyle='--'
 )
 
-# Mostrar gráfica
+# Show plot
 p.show(
     gridlines='minor',
     title=r'Prime-Counting Function',
@@ -600,19 +751,38 @@ p.show(
     ],
     figsize=[9, 6]
 )
-
 </script></div>
-<br><br><br><br><br><br>
 
 
-<p style="color:black;font-size:30px;">Experiment with your own code here, for instance you can animate the previous plot with respect to the number of zeros. There is a good tutorial about SageMath <a href="https://doc.sagemath.org/html/en/tutorial/index.html">here</a>.</p>
+<p class="parrafo">
+   You can experiment with your own code in the following empty cell, for instance you can animate the previous plot with respect to the number of zeros. There is a good tutorial about SageMath <a href="https://doc.sagemath.org/html/en/tutorial/index.html">here</a>.
+</p>
 
  
         <div class="compute" style="text-align:left; margin-left: 10%;"><script type="text/x-sage">
+            </script></div>
+
+<h2 style="font-size:32px;
+
+           padding-bottom:8px;
+
+           margin-top:40px;">
+
+    3. Concluding Remarks
+
+</h2>
+
+<p class="parrafo">
+    The study of prime numbers provides a remarkable example of how mathematical ideas developed over centuries can eventually converge into a unified theory. From Euclid’s fundamental theorem on prime factorization to Euler’s discovery of the connection between the Riemann zeta function and the infinite product over primes, and from Gauss’s pioneering investigations into the distribution of prime numbers to Riemann’s profound insights into the zeros of the zeta function, each contribution has brought us closer to understanding the underlying structure of the prime numbers. These developments reveal a deep connection between seemingly irregular sequences of integers and the analytical properties of complex functions. In particular, Riemann’s work established a remarkable bridge between number theory and complex analysis, providing a powerful framework for investigating the distribution of primes.
+</p>
+<p class="parrafo">
+
+    An extraordinary development in this long history occurred on November 20, 2026, when mathematician <a href="https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis">Levent Alpöge</a>, working with the assistance of Anthropic’s artificial intelligence model Claude, announced that he had discovered a proof of the Riemann Hypothesis. The proof was formalized using the Lean proof assistant and subsequently passed several independent computational verification checks. Although this achievement represents a potentially historic milestone, the mathematical community is still working toward a complete human understanding and independent assessment of the proof. The Clay Mathematics Institute has acknowledged the historical significance of the announcement while <a href="https://www.claymath.org/year_type/2026/?utm_source=chatgpt.com">emphasizing</a> that the evaluation process will take time. This development opens an extraordinary new chapter in the relationship between mathematical research, human creativity, and artificial intelligence.
 
 
+</p>
 
-</script></div>
+
 <br><br><br><br><br><br>
 
 
